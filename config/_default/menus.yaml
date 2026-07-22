@@ -23,6 +23,6 @@ main:
     url: uploads/resume.pdf
     weight: 40
   - name: Blog
-    url: http://www.pompelmo.xyz/
+    url: https://peppocola.github.io/pompelmo/
     weight: 50
 
