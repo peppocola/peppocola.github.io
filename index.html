@@ -4,14 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Giuseppe Colavito · AI Engineer, PhD in AI</title>
-  <meta name="description" content="Giuseppe Colavito: AI Engineer at NTT DATA and PhD in Artificial Intelligence. Agentic AI, large language models and NLP, from research to production.">
+  <meta name="description" content="Giuseppe Colavito is an AI Engineer at NTT DATA in Bari, Italy, with a PhD in Artificial Intelligence. He builds LLM and agentic AI systems.">
+  <meta name="author" content="Giuseppe Colavito">
   <link rel="canonical" href="https://peppocola.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Giuseppe Colavito · AI Engineer, PhD in AI">
   <meta property="og:description" content="Agentic AI, LLMs and NLP, from research to production. AI Engineer at NTT DATA, PhD in Artificial Intelligence.">
   <meta property="og:url" content="https://peppocola.github.io/">
   <meta property="og:image" content="https://peppocola.github.io/assets/portrait-900.jpg">
+  <meta property="og:image:width" content="900">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="Portrait of Giuseppe Colavito">
+  <meta property="og:site_name" content="Giuseppe Colavito">
+  <meta property="og:locale" content="en_US">
+  <meta property="profile:first_name" content="Giuseppe">
+  <meta property="profile:last_name" content="Colavito">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Giuseppe Colavito · AI Engineer, PhD in AI">
+  <meta name="twitter:description" content="AI Engineer at NTT DATA, PhD in Artificial Intelligence. LLM and agentic AI systems, from research to production.">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <meta name="color-scheme" content="light dark">
   <script>
     (function () { try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {} })();
@@ -24,24 +35,58 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Giuseppe Colavito",
-    "jobTitle": "AI Engineer",
-    "worksFor": {"@type": "Organization", "name": "NTT DATA"},
-    "alumniOf": [
-      {"@type": "CollegeOrUniversity", "name": "Università di Pisa"},
-      {"@type": "CollegeOrUniversity", "name": "Università degli Studi di Bari Aldo Moro"}
-    ],
-    "address": {"@type": "PostalAddress", "addressLocality": "Bari", "addressCountry": "IT"},
-    "url": "https://peppocola.github.io/",
-    "image": "https://peppocola.github.io/assets/portrait-900.jpg",
-    "sameAs": [
-      "https://www.linkedin.com/in/peppocola",
-      "https://github.com/peppocola",
-      "https://scholar.google.com/citations?user=jrZR0gMAAAAJ",
-      "https://orcid.org/0000-0003-3871-401X"
-    ],
-    "knowsAbout": ["Large Language Models", "Agentic AI", "Natural Language Processing", "Machine Learning", "Software Engineering"]
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://peppocola.github.io/#website",
+        "url": "https://peppocola.github.io/",
+        "name": "Giuseppe Colavito",
+        "inLanguage": "en",
+        "publisher": {"@id": "https://peppocola.github.io/#person"}
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://peppocola.github.io/#profile",
+        "url": "https://peppocola.github.io/",
+        "name": "Giuseppe Colavito · AI Engineer, PhD in AI",
+        "isPartOf": {"@id": "https://peppocola.github.io/#website"},
+        "mainEntity": {"@id": "https://peppocola.github.io/#person"},
+        "dateModified": "2026-12-18",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://peppocola.github.io/#person",
+        "name": "Giuseppe Colavito",
+        "givenName": "Giuseppe",
+        "familyName": "Colavito",
+        "honorificSuffix": "PhD",
+        "jobTitle": "AI Engineer",
+        "description": "AI Engineer at NTT DATA with a PhD in Artificial Intelligence. Builds LLM and agentic AI systems; former Research Scholar at NASA Goddard Space Flight Center.",
+        "url": "https://peppocola.github.io/",
+        "image": "https://peppocola.github.io/assets/portrait-900.jpg",
+        "worksFor": {"@type": "Organization", "name": "NTT DATA", "url": "https://www.nttdata.com/"},
+        "workLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Bari", "addressRegion": "Apulia", "addressCountry": "IT"}},
+        "address": {"@type": "PostalAddress", "addressLocality": "Bari", "addressRegion": "Apulia", "addressCountry": "IT"},
+        "alumniOf": [
+          {"@type": "CollegeOrUniversity", "name": "Università di Pisa", "url": "https://www.unipi.it/"},
+          {"@type": "CollegeOrUniversity", "name": "Università degli Studi di Bari Aldo Moro", "url": "https://www.uniba.it/"}
+        ],
+        "hasCredential": [
+          {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "educationalLevel": "Doctoral degree", "name": "PhD in Artificial Intelligence for Society", "recognizedBy": {"@type": "CollegeOrUniversity", "name": "Università di Pisa"}},
+          {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "educationalLevel": "Master's degree", "name": "MSc in Computer Science (Artificial Intelligence)", "recognizedBy": {"@type": "CollegeOrUniversity", "name": "Università degli Studi di Bari Aldo Moro"}},
+          {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "educationalLevel": "Bachelor's degree", "name": "BSc in Computer Science", "recognizedBy": {"@type": "CollegeOrUniversity", "name": "Università degli Studi di Bari Aldo Moro"}}
+        ],
+        "knowsAbout": ["Large language models", "Agentic AI", "Multi-agent systems", "Natural language processing", "Machine learning", "Few-shot learning", "Text classification", "Software engineering automation", "Amazon Bedrock", "Google Vertex AI"],
+        "knowsLanguage": [{"@type": "Language", "name": "Italian"}, {"@type": "Language", "name": "English"}],
+        "sameAs": [
+          "https://www.linkedin.com/in/peppocola",
+          "https://github.com/peppocola",
+          "https://scholar.google.com/citations?user=jrZR0gMAAAAJ",
+          "https://orcid.org/0000-0003-3871-401X"
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -76,6 +121,12 @@
   </section>
 
   <main class="wrap">
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <p class="about">I'm Giuseppe Colavito, an AI Engineer at NTT DATA in Bari, Italy. I design and deliver agentic AI solutions for enterprise clients, from solution architecture to production. I hold a PhD in Artificial Intelligence from the Italian National PhD Program in AI (University of Pisa and University of Bari), with a thesis on <a href="https://tesidottorato.depositolegale.it/handle/20.500.14242/362305">foundation models for automatic labeling in software engineering</a>. My research on LLM-based issue classification appeared at MSR, ICSE and NLBSE and in the Journal of Systems and Software, and in 2024 I was a Research Scholar at NASA Goddard Space Flight Center.</p>
+    </section>
 
     <!-- EXPERIENCE -->
     <section id="experience" aria-labelledby="exp-h">
@@ -127,7 +178,7 @@
           <div class="when">2022 – 2026</div>
           <div>
             <h3>PhD in Artificial Intelligence for Society <span class="at">· University of Pisa &amp; University of Bari</span></h3>
-            <p>Italian National PhD in AI. Thesis: <em>Foundation Models for Automatic Labeling in Software Engineering</em>. Advisors: Nicole Novielli, Filippo Lanubile.</p>
+            <p>Italian National PhD in AI. Thesis: <a href="https://tesidottorato.depositolegale.it/handle/20.500.14242/362305"><em>Foundation Models for Automatic Labeling in Software Engineering</em></a>. Advisors: Nicole Novielli, Filippo Lanubile.</p>
           </div>
         </li>
         <li>
@@ -171,7 +222,7 @@
       <ol class="pubs">
         <li>
           <span class="year">2026</span>
-          <div><strong>Issue Classification with LLMs: NASA Flight Software Systems</strong>
+          <div><a href="https://ntrs.nasa.gov/citations/20260002137"><strong>Issue Classification with LLMs: An Empirical Study of the NASA Flight Software Systems</strong></a>
           <span class="venue">Journal of Systems and Software, vol. 237</span>
           <span class="authors"><b>Colavito G.</b>, Lanubile F., Novielli N., Arreza C., Shi Y.</span></div>
         </li>
@@ -303,7 +354,7 @@
   </script>
 
   <footer class="wrap footer">
-    <p>© 2026 Giuseppe Colavito · Bari, Italy · Set in Figtree (<a href="assets/OFL-Figtree.txt">OFL</a>)</p>
+    <p>© 2026 Giuseppe Colavito · Bari, Italy · Last updated <time datetime="2026-12-18">December 2026</time> · Set in Figtree (<a href="assets/OFL-Figtree.txt">OFL</a>)</p>
   </footer>
 </body>
 </html>

@@ -1,0 +1,21 @@
+# Giuseppe Colavito
+
+> AI Engineer at NTT DATA in Bari, Italy, with a PhD in Artificial Intelligence (Italian National PhD Program in AI, University of Pisa and University of Bari). Builds LLM and agentic AI systems, from research to production.
+
+## Profile
+- [Homepage](https://peppocola.github.io/): role, experience, education, skills, publications and contact
+- [CV (PDF)](https://peppocola.github.io/uploads/Giuseppe_Colavito_CV.pdf): full curriculum vitae
+
+## Key facts
+- Current role: AI Engineer, NTT DATA, Bari, Italy (since January 2026)
+- PhD in Artificial Intelligence for Society, University of Pisa / University of Bari (2022–2026); thesis: "Foundation Models for Automatic Labeling in Software Engineering"
+- Research Scholar, NASA Goddard Space Flight Center, Safety and Mission Assurance (August–November 2024)
+- Research topics: large language models, few-shot learning, issue report classification, software engineering automation
+- Publications at MSR, ICSE, NLBSE, UMAP, Journal of Systems and Software, Information and Software Technology; 250+ Google Scholar citations
+- Workshop Chair, NLBSE 2026; co-chair, NLBSE Tool Competition (2023, 2024)
+
+## Elsewhere
+- [LinkedIn](https://www.linkedin.com/in/peppocola)
+- [GitHub](https://github.com/peppocola)
+- [Google Scholar](https://scholar.google.com/citations?user=jrZR0gMAAAAJ)
+- [ORCID](https://orcid.org/0000-0003-3871-401X)

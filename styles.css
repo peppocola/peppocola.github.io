@@ -240,3 +240,4 @@ main section.contact { padding-bottom: 8px; }
   :root:not([data-theme="light"]) .theme-toggle .i-sun { display: block; }
   :root:not([data-theme="light"]) .theme-toggle .i-moon { display: none; }
 }
+.about { color: var(--muted); font-size: 1.08rem; max-width: 68ch; }

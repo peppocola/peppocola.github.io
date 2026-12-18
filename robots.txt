@@ -1,0 +1,6 @@
+# Personal site of Giuseppe Colavito. All crawlers, including AI search
+# crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot), are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://peppocola.github.io/sitemap.xml
