@@ -26,7 +26,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir -p _site
-          cp -r index.html 404.html styles.css robots.txt sitemap.xml llms.txt assets uploads .nojekyll _site/
+          cp -r index.html 404.html styles.css robots.txt sitemap.xml llms.txt google*.html assets uploads .nojekyll _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
