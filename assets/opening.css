@@ -1,0 +1,304 @@
+/* Set the name at eye level. Bleed one edge. */
+.ts-portrait {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(min(1.25rem, 6vw), 3.8vw, 6rem);
+  min-block-size: min(96svh, 78vw);
+  padding: var(--space);
+  gap: clamp(.85rem, 1.65vw, 2rem);
+  align-items: center;
+  grid-template-columns: 7fr 5fr;
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    "work menu"
+    "work title"
+    "work context"
+    "work action";
+  column-gap: var(--space);
+  padding: 0 var(--space) 0 0;
+}
+.ts-portrait > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+:where(.ts-portrait :is(img, video, svg, canvas)) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+.ts-portrait > .menu {
+  grid-area: menu;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1.35rem;
+  font-size: clamp(1rem, .8rem + .36vw, 1.325rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  align-self: start;
+  padding-top: var(--space);
+}
+.ts-portrait > .title {
+  grid-area: title;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: clamp(1.9rem, 7.4vw, 10rem);
+  font-weight: 635;
+  letter-spacing: -0.024em;
+  line-height: 0.99;
+}
+.ts-portrait > .context {
+  grid-area: context;
+  font-size: clamp(1.125rem, 1.56vw, 2rem);
+  max-inline-size: 41ch;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.ts-portrait > .work {
+  grid-area: work;
+  align-self: stretch;
+  position: relative;
+  min-block-size: 15rem;
+  display: grid;
+  align-items: center;
+}
+.ts-portrait > .action {
+  grid-area: action;
+  justify-self: start;
+  min-inline-size: min-content;
+  overflow-wrap: break-word;
+  align-self: start;
+  padding-bottom: var(--space);
+}
+.ts-portrait > .work img:not([data-whole]) {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.ts-portrait > .work img[data-whole] {
+  inline-size: auto;
+  block-size: auto;
+  max-block-size: 100svh;
+  margin-inline: auto;
+}
+@media not all and (max-width: 760px) {
+  .ts-portrait > :is(.menu,.context) { min-inline-size: auto; overflow-wrap: break-word; }
+  .ts-portrait > .title { min-inline-size: auto; max-inline-size: min(6em,68vw); overflow-wrap: break-word; }
+}
+@media (max-width: 760px) {
+  .ts-portrait {
+    grid-template-columns: minmax(0,1fr) fit-content(32vw);
+    grid-template-rows: 1fr auto auto auto;
+    grid-template-areas:
+      "work menu"
+      "title title"
+      "context context"
+      "action action";
+    min-block-size: auto;
+    padding: var(--space);
+  }
+  .ts-portrait > .menu {
+    flex-direction: column;
+    align-items: start;
+    justify-self: start;
+    overflow-wrap: break-word;
+    max-inline-size: 32vw;
+    justify-self: end;
+    padding-top: 0;
+  }
+  .ts-portrait > .title {
+    font-size: clamp(1.65rem, 14vw, 19rem);
+    justify-self: end;
+    text-align: end;
+  }
+  .ts-portrait > .context {
+    justify-self: end;
+    text-align: end;
+  }
+  .ts-portrait > .work {
+    margin: calc(-1 * var(--space)) 0 0 calc(-1 * var(--space));
+    min-block-size: min(54svh,102vw);
+  }
+  .ts-portrait > .action {
+    box-sizing: border-box;
+    min-inline-size: auto;
+    max-inline-size: 100%;
+    justify-self: end;
+    text-align: end;
+    padding-bottom: 0;
+  }
+  .ts-portrait > .work img[data-whole] {
+    inline-size: auto;
+    block-size: auto;
+    max-block-size: 64svh;
+    margin-inline: 0 auto;
+  }
+}
+.ts-portrait {
+  font-family: "Figtree", system-ui, sans-serif;
+}
+.ts-portrait > .title {
+  font-family: "Figtree", system-ui, sans-serif;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+}
+.ts-portrait > .menu {
+  font-weight: 480;
+  letter-spacing: normal;
+}
+.ts-portrait > .menu > :is([rel~=home],[data-ts-home]) {
+  font-size: clamp(1.375rem, 1rem + 1vw, 2.5rem);
+  font-family: "Figtree", system-ui, sans-serif;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+}
+.ts-portrait :where(button, input, select, textarea) {
+  font: inherit;
+}
+.ts-portrait [hidden]:not([hidden="until-found"]) {
+  display: none;
+}
+.ts-portrait > .action > .ts-button {
+  --ts-fill: var(--button-color, var(--mark, var(--ink, #18191c)));
+  --ts-label: var(--button-text, var(--paper, #fff));
+  display: inline-block;
+  align-content: center;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 2.75rem;
+  min-block-size: 3.125em;
+  padding: .78em min(1.42em, 24px);
+  appearance: none;
+  border: 0;
+  border-radius: .45em;
+  color: var(--ts-fill);
+  background: transparent;
+  text-decoration: none;
+  font: inherit;
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  font-weight: 590;
+  line-height: 1.28;
+  letter-spacing: normal;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ts-portrait > .action > .ts-button::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  border-radius: inherit;
+}
+.ts-portrait > .action > .ts-button::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  border-radius: inherit;
+}
+.ts-portrait > .action > .ts-button:focus-visible {
+  outline: 2px solid #131416;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.ts-portrait > .action > .ts-button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: .65;
+  filter: grayscale(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ts-portrait > .action > .ts-button::before, .ts-portrait > .action > .ts-button::after {
+    transition: transform 230ms cubic-bezier(.23,1,.32,1), opacity 180ms ease-out, box-shadow 180ms ease-out;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ts-portrait > .action > .ts-button:not(:disabled, [aria-disabled="true"]):hover::before {
+    box-shadow: inset 0 0 0 2.5px currentColor;
+  }
+}
+.ts-portrait > .action > .ts-button:not(:disabled, [aria-disabled="true"]):active::before {
+  transition-duration: 90ms;
+  transform: scale(.984);
+}
+.ts-portrait > .action > .ts-button:not(:disabled, [aria-disabled="true"]):active::after {
+  transition-duration: 90ms;
+  opacity: .13;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-portrait > .action > .ts-button::before, .ts-portrait > .action > .ts-button::after {
+    transition: none !important;
+  }
+}
+@media print {
+  .ts-portrait > .action > .ts-button {
+    color: black;
+    background: none;
+    border: 1px solid;
+  }
+  .ts-portrait > .action > .ts-button::before, .ts-portrait > .action > .ts-button::after {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .ts-portrait > .action > .ts-button {
+    color: ButtonText;
+    border: 1px solid;
+    background: ButtonFace;
+    padding-inline: 1em;
+  }
+  .ts-portrait > .action > .ts-button::before, .ts-portrait > .action > .ts-button::after {
+    display: none;
+  }
+  .ts-portrait > .action > .ts-button:focus-visible {
+    outline-color: Highlight;
+  }
+  .ts-portrait > .action > .ts-button:is(:disabled, [aria-disabled="true"]) {
+    color: GrayText;
+    opacity: 1;
+  }
+}
+
+.ts-portrait > .action:has(> .ts-button:only-child) {
+  container: ts-action / inline-size;
+  contain-intrinsic-inline-size: min(11rem, 244px);
+  justify-self: stretch;
+  box-sizing: border-box;
+}
+.ts-portrait > .action > .ts-button {
+  font-size: clamp(1rem, min(.95rem + .27vw, 7.15cqi), 1.375rem);
+  font-weight: 590;
+  text-wrap: balance;
+}
+@container ts-action (width < 14rem) {
+  .ts-portrait > .action > .ts-button {
+    --ts-side: clamp(.29em, 12cqi - .8rem, .72em);
+    font-size: 1rem; padding-inline: var(--ts-side);
+  }
+}
+/* Reserve mark for emphasis. Pair next-paper and next-ink on the following surface. */
+.ts-portrait {
+  --paper: #fefdfc;
+  --ink: #1f100d;
+  --mark: #61493f;
+  --next-paper: #dcd1c0;
+  --next-ink: #1f100d;
+  color: var(--ink);
+  background-color: var(--paper);
+}
+:where(.ts-portrait a) { color: inherit; }
