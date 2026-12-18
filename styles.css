@@ -199,3 +199,44 @@ main section.contact { padding-bottom: 8px; }
 @media (max-width: 760px) {
   .ts-portrait > nav.menu:has(> [rel~=home]) { justify-content: flex-start; column-gap: 1.25rem; }
 }
+
+/* ---- Dark theme: system preference, or the visitor's choice via data-theme ---- */
+:root { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]),
+  :root:not([data-theme="light"]) .ts-portrait {
+    color-scheme: dark;
+    --paper: #0f141c;
+    --ink: #e6eaf0;
+    --muted: #9ba5b4;
+    --mark: #8db3e2;
+    --wall: #161e2a;
+    --line: #242d3a;
+  }
+}
+:root[data-theme="dark"],
+:root[data-theme="dark"] .ts-portrait {
+  color-scheme: dark;
+  --paper: #0f141c;
+  --ink: #e6eaf0;
+  --muted: #9ba5b4;
+  --mark: #8db3e2;
+  --wall: #161e2a;
+  --line: #242d3a;
+}
+.ts-portrait > .action > .ts-button:focus-visible { outline: 2px solid var(--ink); box-shadow: 0 0 0 3px var(--paper); }
+
+.theme-toggle {
+  display: inline-grid; place-items: center;
+  inline-size: 40px; block-size: 40px; padding: 0;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: transparent; color: var(--ink); cursor: pointer;
+}
+.theme-toggle:hover { background: var(--wall); }
+.theme-toggle .i-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .i-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .i-moon { display: none; }
+}

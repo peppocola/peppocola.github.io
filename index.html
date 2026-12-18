@@ -12,6 +12,10 @@
   <meta property="og:url" content="https://peppocola.github.io/">
   <meta property="og:image" content="https://peppocola.github.io/assets/portrait-900.jpg">
   <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () { try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {} })();
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/font.css">
   <link rel="stylesheet" href="assets/menu.css">
@@ -47,7 +51,11 @@
       <a href="#top" rel="home">Giuseppe Colavito</a>
       <a href="#experience">Experience</a>
       <a href="#publications">Publications</a>
-      <a href="#contact" data-ts-keep>Contact</a>
+      <a href="#contact">Contact</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" data-ts-keep aria-label="Switch to dark theme" title="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a.7.7 0 0 0-.9-.9A10 10 0 1 0 21.6 15.5a.7.7 0 0 0-.9-.9Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg>
+      </button>
     </nav>
     <h1 class="title">AI Engineer, PhD in AI</h1>
     <p class="context">I build LLM and agentic AI systems, from research to production. At NTT DATA I deliver them for enterprise clients; before that, I did a PhD on foundation models and a research stay at NASA Goddard.</p>
@@ -277,6 +285,21 @@
       e.preventDefault();
       location.href = 'mailto:' + this.dataset.u + '@' + this.dataset.d;
     });
+    // Theme toggle: follows the system until the visitor picks one.
+    (function () {
+      var root = document.documentElement, btn = document.getElementById('theme-toggle');
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      function current() { return root.dataset.theme || (mq.matches ? 'dark' : 'light'); }
+      function label() { btn.setAttribute('aria-label', current() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
+      btn.addEventListener('click', function () {
+        var next = current() === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        label();
+      });
+      mq.addEventListener('change', label);
+      label();
+    })();
   </script>
 
   <footer class="wrap footer">
