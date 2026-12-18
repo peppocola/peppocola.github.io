@@ -146,3 +146,56 @@ main section.contact { padding-bottom: 8px; }
 .statement p { overflow-wrap: break-word; hyphens: auto; }
 @media (max-width: 760px) { .ts-portrait > .menu { justify-content: flex-start; } }
 @media (max-width: 1000px) { main section { grid-template-columns: 1fr; gap: 20px; } }
+
+/* ---- Revision: neutral palette, smaller portrait ---- */
+:root, .ts-portrait {
+  --paper: #ffffff;
+  --ink: #111a2b;
+  --muted: #5b6474;
+  --mark: #1f4a7a;
+  --wall: #f1f4f8;
+  --line: #e6e9ef;
+}
+.ts-portrait { background: var(--paper); color: var(--ink); }
+
+@media (min-width: 761px) {
+  .ts-portrait {
+    max-width: 1120px;
+    margin: 0 auto;
+    min-block-size: auto;
+    padding: clamp(32px, 4vw, 56px) clamp(20px, 4vw, 48px) clamp(56px, 7vw, 96px);
+    grid-template-columns: minmax(220px, 340px) 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "menu menu"
+      "work title"
+      "work context"
+      "work action";
+    column-gap: clamp(32px, 5vw, 72px);
+    row-gap: 18px;
+  }
+  .ts-portrait > .menu { padding-top: 0; margin-bottom: clamp(32px, 5vw, 64px); }
+  .ts-portrait > .work {
+    align-self: center;
+    aspect-ratio: 4 / 5;
+    min-block-size: 0;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .ts-portrait > .title { align-self: end; font-size: clamp(2.4rem, 4.6vw, 4.4rem); }
+  .ts-portrait > .action { padding-bottom: 0; }
+}
+@media (max-width: 760px) {
+  .ts-portrait > .work {
+    margin: 8px 0 4px;
+    inline-size: 132px;
+    aspect-ratio: 4 / 5;
+    min-block-size: 0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+}
+.statement p { color: var(--ink); }
+@media (max-width: 760px) {
+  .ts-portrait > nav.menu:has(> [rel~=home]) { justify-content: flex-start; column-gap: 1.25rem; }
+}
